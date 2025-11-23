@@ -1,0 +1,86 @@
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+class RabinKarp {
+private:
+    static const int BASE = 256;
+    static const int MOD = 101;
+    
+    long long calculateHash(const string& str, int length) {
+        long long hash = 0;
+        for (int i = 0; i < length; i++) {
+            hash = (hash * BASE + str[i]) % MOD;
+        }
+        return hash;
+    }
+    
+    long long power(int base, int exp, int mod) {
+        long long result = 1;
+        for (int i = 0; i < exp; i++) {
+            result = (result * base) % mod;
+        }
+        return result;
+    }
+    
+public:
+    vector<int> search(const string& text, const string& pattern) {
+        vector<int> matches;
+        int n = text.length();
+        int m = pattern.length();
+        
+        if (m > n) return matches;
+        
+        long long patternHash = calculateHash(pattern, m);
+        long long textHash = calculateHash(text, m);
+        long long h = power(BASE, m - 1, MOD);
+        
+        for (int i = 0; i <= n - m; i++) {
+            if (patternHash == textHash) {
+                bool match = true;
+                for (int j = 0; j < m; j++) {
+                    if (text[i + j] != pattern[j]) {
+                        match = false;
+                        break;
+                    }
+                }
+                if (match) {
+                    matches.push_back(i);
+                }
+            }
+            
+            if (i < n - m) {
+                textHash = (BASE * (textHash - text[i] * h) + text[i + m]) % MOD;
+                if (textHash < 0) {
+                    textHash += MOD;
+                }
+            }
+        }
+        
+        return matches;
+    }
+};
+
+int main() {
+    RabinKarp rk;
+    string text = "ABABDABACDABABCABCABCABCABC";
+    string pattern = "ABABCAB";
+    
+    vector<int> matches = rk.search(text, pattern);
+    
+    cout << "Text: " << text << endl;
+    cout << "Pattern: " << pattern << endl;
+    cout << "Matches found at positions: ";
+    
+    if (matches.empty()) {
+        cout << "None" << endl;
+    } else {
+        for (int pos : matches) {
+            cout << pos << " ";
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}

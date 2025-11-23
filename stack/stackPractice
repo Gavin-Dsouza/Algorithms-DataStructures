@@ -1,0 +1,17 @@
+node *p;
+p = new node;
+p->data = 17;
+p->next = new node;
+p->next->data = 46;
+
+
+int temp data = q --> next --> data
+q next --> data = 8
+q--> next-->next = new node
+data = temp data
+
+
+keeps data in next
+makes next thing = t
+joins the 2
+x points to t which ponts to whatever x was storing

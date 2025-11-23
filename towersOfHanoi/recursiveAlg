@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+int count = 1;
+
+void towers(int n, char src, char dest, char aux)
+{
+	cout << "Towers" << endl;
+
+	if(n == 1)
+	{
+		count++;
+	}
+	else
+	{
+		towers(n-1, src, aux, dest);
+		cout << "step" << endl;
+		count++;
+		towers(n-1, aux, dest, src);
+	}
+}
+
+int main()
+{
+	int numDisks;
+	cout << "Enter num of Disks" << endl;
+	cin >> numDisks;
+	towers(numDisks, 'A', 'C', 'B');
+	return 0;
+}

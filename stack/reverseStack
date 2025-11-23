@@ -1,0 +1,10 @@
+node *temp = head;
+head = null;
+
+while (temp != nullptr){
+	node *before = temp;
+	temp = temp-> next;	
+	before -> next = head;
+	head = before;
+}
+

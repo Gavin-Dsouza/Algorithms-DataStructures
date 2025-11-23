@@ -1,0 +1,24 @@
+//Pointers,Bodes,Struets --> Class Notes
+
+struct node{
+
+	int *data;
+	node *next;
+
+}
+
+//Creastes pointer for node
+//Then carves out space for node
+//
+node * n;
+n = new node;
+(*n).data = 5
+(*n).next = NULL;
+
+n--> next = new node;
+n --> next --> data = 3;
+
+n--> next --> next = NULL;
+
+//Purpose --> to make linked lists
+
